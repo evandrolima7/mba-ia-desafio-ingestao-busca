@@ -1,6 +1,8 @@
 # Ingestão e busca semântica com LangChain e PostgreSQL
 
-Projeto do módulo Introdução ao LangChain do MBA Full Cycle. O script de ingestão extrai o texto do PDF, divide cada página em trechos de até 1.000 caracteres com sobreposição configurada de 150 caracteres e armazena os embeddings no PostgreSQL com pgVector. A cada pergunta, o chat recupera até 10 trechos por similaridade e os envia à LLM no prompt do desafio. Quando o PDF não fornece a informação, a resposta esperada é `Não tenho informações necessárias para responder sua pergunta.`
+Projeto do módulo Introdução ao LangChain do MBA Full Cycle. O script de ingestão extrai o texto do PDF, divide cada página em trechos de até 1.000 caracteres com sobreposição configurada de 150 caracteres e armazena os embeddings no PostgreSQL com pgVector.
+
+A cada pergunta, o chat recupera até 10 trechos por similaridade e os envia à LLM no prompt do desafio. O chat pede à LLM uma evidência textual e verifica se ela aparece nos trechos recuperados. Quando a evidência falta, a resposta é `Não tenho informações necessárias para responder sua pergunta.`
 
 ## Pré-requisitos
 
